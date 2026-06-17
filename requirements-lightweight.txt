@@ -1,0 +1,46 @@
+# Lightweight requirements for Interview Tool
+# This version works without heavy AI dependencies
+
+# Core Flask and Web Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+
+# Database (SQLite - built into Python, no additional dependencies)
+
+# Security and Authentication
+Werkzeug==2.3.7
+bcrypt==4.0.1
+
+# Environment and Configuration
+python-dotenv==1.0.0
+
+# PDF Processing
+PyPDF2==3.0.1
+pdfplumber==0.9.0
+pdfminer.six==20221105
+PyMuPDF==1.22.5
+
+# Data Processing - Cross-platform compatible versions
+pandas==2.0.3
+numpy>=1.19.0,<2.0.0
+
+# Web Scraping
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Image Processing
+Pillow==10.0.0
+
+# Development and Testing
+pytest==7.4.0
+pytest-flask==1.2.0
+
+# Basic audio/video processing (lightweight)
+opencv-python==4.8.1.78
+scipy>=1.9.0
+
+# Production Server (cross-platform)
+waitress==2.1.2
+
+# Platform-specific packages
+pywin32==306; platform_system=="Windows"

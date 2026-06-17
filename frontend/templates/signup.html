@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Tool - Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="login-wrapper">
+            <div class="login-form-section">
+                <div class="logo">
+                    <h1>Interview Tool</h1>
+                    <p>Practice mock interviews tailored to your resume</p>
+                </div>
+                
+                <form class="login-form" id="signupForm">
+                    <h2>Create Account</h2>
+                    
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="terms" required> I agree to the <a href="#" onclick="openSupport('terms')">Terms of Service</a>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">Create Account</button>
+                    
+                    <div class="signup-link">
+                        <p>Already have an account? <a href="/">Sign in here</a></p>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="info-section">
+                <div class="features">
+                    <h3>Join Interview Tool Today!</h3>
+                    <ul>
+                        <li>✓ Upload your resume for personalized questions</li>
+                        <li>✓ Get matched with relevant job roles</li>
+                        <li>✓ Practice with difficulty-based questions</li>
+                        <li>✓ Track your interview progress</li>
+                        <li>✓ Build confidence for real interviews</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="contact-support">
+                    <div class="contact-section">
+                        <h4>Contact Us</h4>
+                        <p><strong>Email:</strong> contact@interviewtool.com</p>
+                        <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                        <p><strong>Address:</strong> 123 Tech Street, Silicon Valley, CA 94000</p>
+                    </div>
+                    
+                    <div class="support-section">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#" onclick="openSupport('help')">Help Center</a></li>
+                            <li><a href="#" onclick="openSupport('faq')">FAQ</a></li>
+                            <li><a href="#" onclick="openSupport('tutorial')">Getting Started</a></li>
+                            <li><a href="#" onclick="openSupport('feedback')">Send Feedback</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="quick-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#" onclick="openSupport('privacy')">Privacy Policy</a></li>
+                            <li><a href="#" onclick="openSupport('terms')">Terms of Service</a></li>
+                            <li><a href="#" onclick="openSupport('about')">About Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="support-hours">
+                    <h4>Support Hours</h4>
+                    <p><strong>Monday - Friday:</strong> 9:00 AM - 6:00 PM PST</p>
+                    <p><strong>Saturday:</strong> 10:00 AM - 4:00 PM PST</p>
+                    <p><strong>Sunday:</strong> Closed</p>
+                    <p class="emergency-support">For urgent technical issues, email: <a href="mailto:urgent@interviewtool.com">urgent@interviewtool.com</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Interview Tool. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/signup.js') }}"></script>
+</body>
+</html>

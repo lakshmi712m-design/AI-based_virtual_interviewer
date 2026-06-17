@@ -1,0 +1,77 @@
+# Universal requirements for Interview Tool
+# Works on Windows, Mac, and Linux
+
+# Core Flask and Web Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+
+# Database (SQLite - built into Python, no additional dependencies)
+
+# Security and Authentication
+Werkzeug==2.3.7
+bcrypt==4.0.1
+
+# Environment and Configuration
+python-dotenv==1.0.0
+
+# PDF Processing
+PyPDF2==3.0.1
+pdfplumber==0.9.0
+pdfminer.six==20221105
+PyMuPDF==1.22.5
+
+# Data Processing - Cross-platform compatible versions
+pandas==2.0.3
+numpy>=1.19.0,<2.0.0
+
+# Web Scraping
+requests==2.31.0
+beautifulsoup4==4.12.2
+
+# Image Processing
+Pillow==10.0.0
+
+# Development and Testing
+pytest==7.4.0
+pytest-flask==1.2.0
+
+# Audio/Video Processing for lightweight analysis
+opencv-python==4.8.1.78
+librosa==0.10.1
+soundfile==0.12.1
+scipy>=1.11.3,<1.12.0
+matplotlib==3.7.2
+
+# AI/NLP Dependencies (Python 3.9 compatible versions)
+sentence-transformers==2.5.1
+transformers==4.39.3
+huggingface-hub==0.19.4
+scikit-learn==1.3.0
+spacy>=3.4.0,<3.8.0
+
+# Audio analysis dependencies
+openai-whisper==20231117
+ffmpeg-python==0.2.0
+moviepy==1.0.3
+
+# Video analysis dependencies
+deepface==0.0.79
+tensorflow>=2.13.0,<3.0.0
+
+# Text processing
+nltk==3.8.1
+language-tool-python==2.7.1
+textstat==0.7.3
+
+# Production Server (cross-platform)
+waitress==2.1.2
+
+# Platform-specific packages
+pywin32==306; platform_system=="Windows"
+
+# System Dependencies Notes:
+# - Java JRE 8+ required for LanguageTool grammar checking
+# - FFmpeg required for video/audio processing (install via system package manager)
+# - For Ubuntu/Debian: apt-get install default-jre ffmpeg
+# - For macOS: brew install openjdk ffmpeg
+# - For Windows: Download Java JRE and FFmpeg manually

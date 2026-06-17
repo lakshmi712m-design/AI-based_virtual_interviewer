@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Tool - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-briefcase"></i> Interview Tool</h2>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="username" id="username">Loading...</span>
+                        <span class="user-email" id="userEmail">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#dashboard" class="nav-link" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#resume" class="nav-link" data-section="resume">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Resume Upload</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#roles" class="nav-link" data-section="roles">
+                        <i class="fas fa-users"></i>
+                        <span>Role Matching</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#interview" class="nav-link" data-section="interview">
+                        <i class="fas fa-microphone"></i>
+                        <span>Practice Interview</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#performance" class="nav-link" data-section="performance">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Performance Analysis</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#settings" class="nav-link" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Ready to practice your interview skills?</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-upload"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="resumeCount">0</h3>
+                            <p>Resumes Uploaded</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="rolesMatched">0</h3>
+                            <p>Roles Matched</p>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-cards">
+                        <div class="action-card" onclick="switchSection('resume')">
+                            <i class="fas fa-upload"></i>
+                            <h3>Upload Resume</h3>
+                            <p>Upload your latest resume to get personalized role matches</p>
+                        </div>
+                        
+                        <div class="action-card" onclick="switchSection('interview')">
+                            <i class="fas fa-play"></i>
+                            <h3>Start Interview</h3>
+                            <p>Begin practicing with interview questions tailored to your skills</p>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Resume Upload Section -->
+            <section id="resume-section" class="content-section">
+                <div class="section-header">
+                    <h1>Resume Upload</h1>
+                    <p>Upload your resume to get personalized interview questions and role matches</p>
+                </div>
+                
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <h3>Drag & Drop your resume here</h3>
+                            <p>or <span class="browse-btn">browse files</span></p>
+                            <input type="file" id="resumeInput" accept=".pdf" hidden>
+                            <small>Only PDF files are supported (Max 10MB)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-progress" id="uploadProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span class="progress-text" id="progressText">0%</span>
+                    </div>
+                </div>
+
+                <div class="resume-analysis" id="resumeAnalysis" style="display: none;">
+                    <h2>Resume Analysis</h2>
+                    <div class="analysis-grid">
+                        <div class="analysis-card">
+                            <h3>Extracted Skills</h3>
+                            <div class="skills-list" id="skillsList"></div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <h3>Experience Level</h3>
+                            <div class="experience-info" id="experienceInfo"></div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <h3>Suggested Roles</h3>
+                            <div class="roles-list" id="suggestedRoles"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Role Matching Section -->
+            <section id="roles-section" class="content-section">
+                <div class="section-header">
+                    <h1>Role Matching</h1>
+                    <p>Discover job roles that match your skills and experience</p>
+                </div>
+                
+                <div class="role-filters">
+                    <div class="filter-group">
+                        <label>Experience Level:</label>
+                        <select id="experienceFilter">
+                            <option value="">All Levels</option>
+                            <option value="0-2">Entry Level (0-2 years)</option>
+                            <option value="2-5">Mid Level (2-5 years)</option>
+                            <option value="5+">Senior Level (5+ years)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>Skills:</label>
+                        <input type="text" id="skillsFilter" placeholder="Enter skills (e.g., JavaScript, Python)">
+                    </div>
+                    
+                    <button class="filter-btn" onclick="filterRoles()">
+                        <i class="fas fa-search"></i> Find Matching Roles
+                    </button>
+                </div>
+
+                <div class="roles-grid" id="rolesGrid">
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading roles...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interview Practice Section -->
+            <section id="interview-section" class="content-section">
+                <div class="section-header">
+                    <h1>Practice Interview</h1>
+                    <p>Practice with real interview questions tailored to your chosen role</p>
+                    <div class="user-info-display" style="margin-top: 1rem; padding: 1rem; background: #f8f9ff; border-radius: 8px; border: 1px solid #e3f2fd;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div class="user-avatar" style="width: 40px; height: 40px; background: #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 600; color: #333; margin-bottom: 0.25rem;">
+                                    <span id="interviewUsername">Loading...</span>
+                                </div>
+                                <div style="font-size: 0.9rem; color: #666;">
+                                    <span id="interviewUserEmail">Loading...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-setup" id="interviewSetup">
+                    <div class="setup-card">
+                        <h2>Interview Setup</h2>
+                        
+                        <div class="form-group">
+                            <label>Select Role:</label>
+                            <select id="roleSelect">
+                                <option value="">Choose a role...</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Difficulty selection removed -->
+                        
+                        <div class="form-group">
+                            <label>Interview Duration:</label>
+                            <select id="interviewDuration">
+                                <option value="5" selected>5 Minutes</option>
+                                <option value="15">15 Minutes</option>
+                                <option value="30">30 Minutes</option>
+                                <option value="60">1 Hour</option>
+                            </select>
+                        </div>
+
+                        <!-- Camera Access Instructions -->
+                        <div class="camera-info" style="background: #e3f2fd; border: 1px solid #2196f3; border-radius: 8px; padding: 1rem; margin: 1rem 0;">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <i class="fas fa-info-circle" style="color: #2196f3;"></i>
+                                <strong style="color: #1976d2;">Camera & Microphone Required</strong>
+                            </div>
+                            <p style="margin: 0; color: #1565c0; font-size: 0.9rem;">
+                                This interview requires camera and microphone access for AI analysis. 
+                                Please click "Allow" when prompted by your browser, or check your browser settings.
+                            </p>
+                        </div>
+                        
+                        <button class="start-interview-btn" onclick="startInterview()">
+                            <i class="fas fa-play"></i> Start Interview
+                        </button>
+                    </div>
+                </div>
+
+                <div class="interview-session" id="interviewSession" style="display: none;">
+                    <div class="interview-header">
+                        <div class="interview-info">
+                            <h3 id="currentRole">Frontend Developer</h3>
+                        </div>
+                        <!-- Progress bar removed for time-based interview -->
+                    </div>
+
+                    <div class="question-card">
+                        <!-- Question number hidden -->
+                        <div class="question-text" id="questionText">Loading question...</div>
+
+                        <div class="question-actions">
+                            <button class="action-btn primary" onclick="nextQuestion()" id="nextBtn">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="interview-complete" id="interviewComplete" style="display: none;">
+                    <div class="completion-card">
+                        <!-- Time Display for JS compatibility -->
+                        <div style="display: none;">
+                            <span id="timeSpent">0:00</span>
+                        </div>
+
+                        <!-- Simple Results Display -->
+                        <div style="margin: 1rem 0; padding: 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; color: white; text-align: center;">
+                            <h4 style="margin: 0 0 1rem 0; font-size: 1.5rem;">🎉 Interview Completed Successfully!</h4>
+                            <p style="margin: 0 0 1.5rem 0; opacity: 0.9;" id="completionMessage">You've completed all questions.</p>
+
+                            <!-- Video container for JavaScript to populate - positioned at top -->
+                            <div id="videoContainer" style="margin: 1.5rem 0;"></div>
+
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+                                <h5 style="margin: 0 0 1.5rem 0; color: white; text-align: center;">Performance Analysis</h5>
+
+                                <!-- Overall Scores Row -->
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 1.8rem; font-weight: bold; color: #f0f0f0; margin-bottom: 0.5rem;" id="overallScore">0%</div>
+                                        <div style="font-size: 0.9rem; opacity: 0.9; color: white;">Overall Score</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 1.8rem; font-weight: bold; color: #e0e0e0; margin-bottom: 0.5rem;" id="confidenceScore">0%</div>
+                                        <div style="font-size: 0.9rem; opacity: 0.9; color: white;">Confidence</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 1.8rem; font-weight: bold; color: #d0d0d0; margin-bottom: 0.5rem;" id="communicationScore">0%</div>
+                                        <div style="font-size: 0.9rem; opacity: 0.9; color: white;">Communication</div>
+                                    </div>
+                                    <div style="text-align: center;">
+                                        <div style="font-size: 1.8rem; font-weight: bold; color: #c0c0c0; margin-bottom: 0.5rem;" id="technicalScore">0%</div>
+                                        <div style="font-size: 0.9rem; opacity: 0.9; color: white;">Technical Accuracy</div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Speech Analysis Section -->
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; backdrop-filter: blur(10px); color: white;">
+                                <h5 style="margin: 0 0 1.5rem 0; color: white; text-align: center;">
+                                    <i class="fas fa-microphone" style="margin-right: 0.5rem;"></i>
+                                    🎤 Speech Analysis
+                                </h5>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                    <!-- Fluency -->
+                                    <div style="background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <h6 style="color: white; margin: 0 0 0.5rem 0; font-size: 0.9rem;">Fluency</h6>
+                                        <div style="font-size: 1.5rem; font-weight: bold; color: #004a02d1;" id="fluencyScore">0%</div>
+                                    </div>
+                                    <!-- Speech Clarity -->
+                                    <div style="background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <h6 style="color: white; margin: 0 0 0.5rem 0; font-size: 0.9rem;">Speech Clarity</h6>
+                                        <div style="font-size: 1.5rem; font-weight: bold; color: #e5e7e9;" id="clarityScore">0%</div>
+                                    </div>
+                                    <!-- Grammar -->
+                                    <div style="background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <h6 style="color: white; margin: 0 0 0.5rem 0; font-size: 0.9rem;">Grammar</h6>
+                                        <div style="font-size: 1.5rem; font-weight: bold; color: #ff9800;" id="grammarScore">0%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Behavioral Analysis Section -->
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; backdrop-filter: blur(10px); color: white;">
+                                <h5 style="margin: 0 0 1.5rem 0; color: white; text-align: center;">
+                                    <i class="fas fa-video" style="margin-right: 0.5rem;"></i>
+                                    📹 Behavioral Analysis
+                                </h5>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                    <!-- Engagement -->
+                                    <div style="background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <h6 style="color: white; margin: 0 0 0.5rem 0; font-size: 0.9rem;">Engagement</h6>
+                                        <div style="font-size: 1.5rem; font-weight: bold; color: #e91e63;" id="engagementScore">0%</div>
+                                    </div>
+                                    <!-- Composure -->
+                                    <div style="background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <h6 style="color: white; margin: 0 0 0.5rem 0; font-size: 0.9rem;">Composure</h6>
+                                        <div style="font-size: 1.5rem; font-weight: bold; color: #9c27b0;" id="composureScore">0%</div>
+                                    </div>
+                                    <!-- Eye Contact -->
+                                    <div style="background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1rem; text-align: center;">
+                                        <h6 style="color: white; margin: 0 0 0.5rem 0; font-size: 0.9rem;">Eye Contact</h6>
+                                        <div style="font-size: 1.5rem; font-weight: bold; color: #060809c9;" id="eyeContactScore">0%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 2rem; border-radius: 12px; margin: 1.5rem 0; backdrop-filter: blur(10px); color: white;">
+                                <h5 style="margin: 0 0 1.5rem 0; color: white; text-align: center;">
+                                    <i class="fas fa-chart-bar" style="margin-right: 0.5rem;"></i>
+                                    Detailed Analysis
+                                </h5>
+
+                                <!-- Overall Performance -->
+                                <div style="background: rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                                    <h6 style="color: white; margin: 0 0 1rem 0; display: flex; align-items: center;">
+                                        <i class="fas fa-star" style="margin-right: 0.5rem;"></i>
+                                        Overall Performance
+                                    </h6>
+                                    <div style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                        <div style="width: 50px; height: 50px; border-radius: 50%; background: conic-gradient(#4caf50 0deg 0deg, rgba(255,255,255,0.3) 0deg 360deg); display: flex; align-items: center; justify-content: center; margin-right: 1rem;" id="performanceCircle" class="score-circle">
+                                            <div style="width: 35px; height: 35px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: white; font-size: 0.8rem;" id="performancePercent">
+                                                --
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600; color: white; margin-bottom: 0.25rem; font-size: 1rem;" id="performanceLevel">Needs Improvement</div>
+                                            <div style="color: #ff9800 !important; font-size: 1rem;" id="performanceSummary">Complete your responses to get detailed feedback.</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Areas of Strength -->
+                                <div style="background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px; padding: 1.2rem; margin-bottom: 1.2rem;">
+                                    <h6 style="color: #f0f0f0; margin: 0 0 0.8rem 0; display: flex; align-items: center; font-size: 0.95rem;">
+                                        <i class="fas fa-thumbs-up" style="margin-right: 0.5rem; font-size: 0.9rem;"></i>
+                                        Areas of Strength
+                                    </h6>
+                                    <ul style="margin: 0; padding-left: 1.2rem; color: #1800fc; font-size: 1rem; line-height: 1.4;" id="strengthsList">
+                                        <li style="margin-bottom: 0.3rem;">Analysis will be available after completing responses</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Areas for Improvement -->
+                                <div style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px; padding: 1.2rem; margin-bottom: 1.2rem;">
+                                    <h6 style="color: #f0f0f0; margin: 0 0 0.8rem 0; display: flex; align-items: center; font-size: 0.95rem;">
+                                        <i class="fas fa-lightbulb" style="margin-right: 0.5rem; font-size: 0.9rem;"></i>
+                                        Areas for Improvement
+                                    </h6>
+                                    <ul style="margin: 0; padding-left: 1.2rem; color: #243005; font-size: 1rem; line-height: 1.4;" id="improvementsList">
+                                        <li style="margin-bottom: 0.3rem;">Please provide actual responses to questions for detailed analysis</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Next Steps -->
+                                <div style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; padding: 1.2rem; margin-bottom: 1.2rem;">
+                                    <h6 style="color: #f0f0f0; margin: 0 0 0.8rem 0; display: flex; align-items: center; font-size: 0.95rem;">
+                                        <i class="fas fa-arrow-right" style="margin-right: 0.5rem; font-size: 0.9rem;"></i>
+                                        Recommended Next Steps
+                                    </h6>
+                                    <ol style="margin: 0; padding-left: 1.2rem; color: #6e0d00; font-size: 1rem; line-height: 1.4;" id="nextStepsList">
+                                        <li style="margin-bottom: 0.3rem;">Take time to provide thoughtful responses to each question</li>
+                                    </ol>
+                                </div>
+
+                                <!-- Detailed Insights -->
+                                <div style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; padding: 1.2rem;">
+                                    <h6 style="color: #f0f0f0; margin: 0 0 0.8rem 0; display: flex; align-items: center; font-size: 0.95rem;">
+                                        <i class="fas fa-brain" style="margin-right: 0.5rem; font-size: 0.9rem;"></i>
+                                        Detailed Insights
+                                    </h6>
+                                    <div style="color: white; line-height: 1.4; font-size: 1rem;" id="detailedInsights">
+                                        <p style="margin: 0 0 0.4rem 0;">Complete your interview responses to receive detailed performance insights.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="completion-actions" style="margin-top: 2rem;">
+                            <button class="action-btn primary" onclick="startNewInterview()">
+                                <i class="fas fa-redo"></i> Start New Interview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h1>Settings</h1>
+                    <div style="margin-top: 2rem; padding: 2.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2); color: white; text-align: center;">
+                        <div style="text-align: center; margin-bottom: 2rem;">
+                            <h2 style="margin: 0; font-size: 1.8rem; font-weight: 700;">Profile Information</h2>
+                        </div>
+                        
+                        <div style="background: rgba(255, 255, 255, 0.15); padding: 2rem; border-radius: 16px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); max-width: 400px; margin: 0 auto;">
+                            <div style="font-size: 1.2rem; line-height: 2.5; color: white; text-align: left;">
+                                <div style="display: flex; align-items: center; margin-bottom: 1.5rem; padding: 1rem; background: rgba(255, 255, 255, 0.1); border-radius: 12px;">
+                                    <i class="fas fa-user" style="margin-right: 1rem; font-size: 1.1rem; width: 20px;"></i>
+                                    <div>
+                                        <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.25rem;">Name</div>
+                                        <div style="font-weight: 600;"><span id="settingsUsername">Loading...</span></div>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; padding: 1rem; background: rgba(255, 255, 255, 0.1); border-radius: 12px;">
+                                    <i class="fas fa-envelope" style="margin-right: 1rem; font-size: 1.1rem; width: 20px;"></i>
+                                    <div>
+                                        <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 0.25rem;">Email</div>
+                                        <div style="font-weight: 600;"><span id="settingsUserEmail">Loading...</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+
+            <!-- Performance Analysis Section -->
+            <section id="performance-section" class="content-section">
+                <div class="section-header">
+                    <h1>Performance Analysis</h1>
+                    <p>Track your interview progress and identify areas for improvement</p>
+                </div>
+
+                <!-- Performance Overview Cards -->
+                <div class="performance-overview">
+                    <div class="perf-card">
+                        <div class="perf-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="perf-info">
+                            <h3 id="totalInterviews">0</h3>
+                            <p>Total Interviews</p>
+                        </div>
+                    </div>
+
+                    <div class="perf-card">
+                        <div class="perf-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="perf-info">
+                            <h3 id="averageScore">0%</h3>
+                            <p>Average Score</p>
+                        </div>
+                    </div>
+
+                    <div class="perf-card">
+                        <div class="perf-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="perf-info">
+                            <h3 id="bestScore">0%</h3>
+                            <p>Best Score</p>
+                        </div>
+                    </div>
+
+                    <div class="perf-card">
+                        <div class="perf-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="perf-info">
+                            <h3 id="avgDuration">0m</h3>
+                            <p>Avg Duration</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Container -->
+                <div class="charts-container">
+                    <!-- Performance Trend Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Performance Trend</h3>
+                            <p>Your score improvement over time</p>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="performanceTrendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Score Distribution Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Score Distribution</h3>
+                            <p>Breakdown of your interview scores</p>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="scoreDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Skills Breakdown Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Skills Analysis</h3>
+                            <p>Performance across different skill areas</p>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="skillsBreakdownChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Role Performance Chart -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Role Performance</h3>
+                            <p>Your performance by job role</p>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="rolePerformanceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Interviews -->
+                <div class="recent-interviews">
+                    <h3>Recent Interviews</h3>
+                    <div class="interviews-table">
+                        <table id="recentInterviewsTable">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Role</th>
+                                    <th>Score</th>
+                                    <th>Rating</th>
+                                    <th>Duration</th>
+                                    <th>Questions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Improvement Suggestions -->
+                <div class="improvement-suggestions">
+                    <h3>Personalized Recommendations</h3>
+                    <div id="suggestionsContainer">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
